@@ -4,8 +4,8 @@
 *.dll
 *.so
 *.dylib
-/codex
-codex-*
+/yitian
+yitian-*
 
 # Test binary, built with `go test -c`
 *.test
@@ -32,7 +32,7 @@ Thumbs.db
 
 # Config files with sensitive data
 config.yaml
-.codex/
+.yitian/
 
 # Temporary files
 tmp/

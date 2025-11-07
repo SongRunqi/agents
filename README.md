@@ -1,6 +1,6 @@
-# Codex - Go Edition
+# Yitian - Go Edition
 
-A terminal-based AI-powered coding assistant built in Go, inspired by Claude Code. Codex provides an interactive command-line interface to interact with Claude AI for coding assistance, file operations, and code execution.
+A terminal-based AI-powered coding assistant built in Go, inspired by Claude Code. Yitian provides an interactive command-line interface to interact with Claude AI for coding assistance, file operations, and code execution.
 
 ## Features
 
@@ -29,15 +29,15 @@ cd agents
 go mod download
 
 # Build the binary
-go build -o codex ./cmd/codex
+go build -o yitian ./cmd/yitian
 
 # Optional: Install globally
-go install ./cmd/codex
+go install ./cmd/yitian
 ```
 
 ## Configuration
 
-Codex needs an Anthropic API key to function. You can provide it in two ways:
+Yitian needs an Anthropic API key to function. You can provide it in two ways:
 
 ### Option 1: Environment Variable (Recommended)
 
@@ -47,7 +47,7 @@ export ANTHROPIC_API_KEY=your_api_key_here
 
 ### Option 2: Configuration File
 
-Create a config file at `~/.codex/config.yaml`:
+Create a config file at `~/.yitian/config.yaml`:
 
 ```yaml
 api_key: your_api_key_here
@@ -55,19 +55,19 @@ api_key: your_api_key_here
 
 ## Usage
 
-### Starting Codex
+### Starting Yitian
 
 ```bash
 # If installed globally
-codex
+yitian
 
 # Or run directly
-./codex
+./yitian
 ```
 
 ### Interactive Commands
 
-Once Codex is running, you can use the following commands:
+Once Yitian is running, you can use the following commands:
 
 - `/help` - Display available commands
 - `/clear` - Clear the terminal screen
@@ -78,7 +78,7 @@ Once Codex is running, you can use the following commands:
 
 ```
 ╔════════════════════════════════════════╗
-║          Codex - Go Edition           ║
+║         Yitian - Go Edition           ║
 ║     AI-Powered Coding Assistant        ║
 ╚════════════════════════════════════════╝
 
@@ -99,7 +99,7 @@ The project is organized into the following modules:
 
 ### Core Modules
 
-- **cmd/codex**: Main entry point and CLI application
+- **cmd/yitian**: Main entry point and CLI application
 - **internal/api**: Claude API client and request/response handling
 - **internal/terminal**: Terminal UI and formatting
 - **internal/config**: Configuration management
@@ -111,7 +111,7 @@ The project is organized into the following modules:
 ```
 agents/
 ├── cmd/
-│   └── codex/          # Main application
+│   └── yitian/         # Main application
 │       └── main.go
 ├── internal/
 │   ├── api/            # API client
@@ -131,7 +131,7 @@ agents/
 
 ## API Integration
 
-Codex uses the Anthropic Claude API with the following configuration:
+Yitian uses the Anthropic Claude API with the following configuration:
 
 - **Model**: claude-3-5-sonnet-20241022
 - **API Version**: 2023-06-01
@@ -150,19 +150,19 @@ go test ./...
 
 ```bash
 # Build for current platform
-go build -o codex ./cmd/codex
+go build -o yitian ./cmd/yitian
 
 # Build for specific platforms
-GOOS=linux GOARCH=amd64 go build -o codex-linux-amd64 ./cmd/codex
-GOOS=darwin GOARCH=amd64 go build -o codex-darwin-amd64 ./cmd/codex
-GOOS=windows GOARCH=amd64 go build -o codex-windows-amd64.exe ./cmd/codex
+GOOS=linux GOARCH=amd64 go build -o yitian-linux-amd64 ./cmd/yitian
+GOOS=darwin GOARCH=amd64 go build -o yitian-darwin-amd64 ./cmd/yitian
+GOOS=windows GOARCH=amd64 go build -o yitian-windows-amd64.exe ./cmd/yitian
 ```
 
 ### Adding New Features
 
 1. Create a new module in `internal/` if needed
 2. Implement your feature with proper error handling
-3. Update the main application in `cmd/codex/main.go` to integrate the feature
+3. Update the main application in `cmd/yitian/main.go` to integrate the feature
 4. Add tests for your module
 5. Update documentation
 

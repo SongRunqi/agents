@@ -30,7 +30,7 @@ func NewUI() *UI {
 func (ui *UI) PrintWelcome() {
 	fmt.Printf("%s%s", ColorCyan, ColorBold)
 	fmt.Println("╔════════════════════════════════════════╗")
-	fmt.Println("║          Codex - Go Edition           ║")
+	fmt.Println("║         Yitian - Go Edition           ║")
 	fmt.Println("║     AI-Powered Coding Assistant        ║")
 	fmt.Println("╚════════════════════════════════════════╝")
 	fmt.Printf("%s\n", ColorReset)
@@ -67,7 +67,7 @@ func (ui *UI) PrintHelp() {
 }
 
 func (ui *UI) PrintVersion() {
-	fmt.Printf("\n%s%sCodex Version:%s %s\n", ColorCyan, ColorBold, ColorReset, Version)
+	fmt.Printf("\n%s%sYitian Version:%s %s\n", ColorCyan, ColorBold, ColorReset, Version)
 	fmt.Printf("%sPowered by Claude API%s\n\n", ColorWhite, ColorReset)
 }
 

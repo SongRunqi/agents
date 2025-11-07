@@ -111,7 +111,7 @@ func (e *Executor) ExecuteNode(code string) *Result {
 
 func (e *Executor) ExecuteGo(code string) *Result {
 	// For Go, we need to create a temp file
-	tempFile := "/tmp/codex_temp.go"
+	tempFile := "/tmp/yitian_temp.go"
 	if err := e.writeTemp(tempFile, code); err != nil {
 		return &Result{
 			Error:    err,

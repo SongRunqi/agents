@@ -25,7 +25,7 @@ func Load() (*Config, error) {
 		return nil, fmt.Errorf("error getting home directory: %w", err)
 	}
 
-	configPath := filepath.Join(homeDir, ".codex", "config.yaml")
+	configPath := filepath.Join(homeDir, ".yitian", "config.yaml")
 	data, err := os.ReadFile(configPath)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -52,7 +52,7 @@ func Save(cfg *Config) error {
 		return fmt.Errorf("error getting home directory: %w", err)
 	}
 
-	configDir := filepath.Join(homeDir, ".codex")
+	configDir := filepath.Join(homeDir, ".yitian")
 	if err := os.MkdirAll(configDir, 0700); err != nil {
 		return fmt.Errorf("error creating config directory: %w", err)
 	}
