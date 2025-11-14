@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"os"
 	"os/exec"
-	"strings"
 	"time"
 )
 
@@ -110,20 +110,48 @@ func (e *Executor) ExecuteNode(code string) *Result {
 }
 
 func (e *Executor) ExecuteGo(code string) *Result {
-	// For Go, we need to create a temp file
-	tempFile := "/tmp/yitian_temp.go"
-	if err := e.writeTemp(tempFile, code); err != nil {
+	// Create a secure temporary file with random name
+	tempFile, err := os.CreateTemp("", "yitian-*.go")
+	if err != nil {
 		return &Result{
-			Error:    err,
+			Error:    fmt.Errorf("failed to create temp file: %w", err),
 			ExitCode: -1,
 		}
 	}
-	return e.Execute("go", "run", tempFile)
-}
+	tempPath := tempFile.Name()
 
-func (e *Executor) writeTemp(path, content string) error {
-	return exec.Command("sh", "-c", fmt.Sprintf("echo '%s' > %s",
-		strings.ReplaceAll(content, "'", "'\\''"), path)).Run()
+	// Ensure cleanup
+	defer func() {
+		tempFile.Close()
+		os.Remove(tempPath)
+	}()
+
+	// Set strict permissions (user read/write only)
+	if err := tempFile.Chmod(0600); err != nil {
+		return &Result{
+			Error:    fmt.Errorf("failed to set file permissions: %w", err),
+			ExitCode: -1,
+		}
+	}
+
+	// Write code safely using standard library
+	if _, err := tempFile.WriteString(code); err != nil {
+		return &Result{
+			Error:    fmt.Errorf("failed to write code: %w", err),
+			ExitCode: -1,
+		}
+	}
+
+	// Close file before executing to ensure flush
+	if err := tempFile.Close(); err != nil {
+		return &Result{
+			Error:    fmt.Errorf("failed to close temp file: %w", err),
+			ExitCode: -1,
+		}
+	}
+
+	// Execute the Go code
+	return e.Execute("go", "run", tempPath)
 }
 
 func (r *Result) Success() bool {
